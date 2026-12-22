@@ -1,0 +1,66 @@
+# Cinematic Poster Video Editing
+
+[![CI](https://github.com/Akhilappu1527/cinematic-poster-video-editing/actions/workflows/ci.yml/badge.svg)](https://github.com/Akhilappu1527/cinematic-poster-video-editing/actions/workflows/ci.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Akhilappu1527/cinematic-poster-video-editing/badge)](https://scorecard.dev/viewer/?uri=github.com/Akhilappu1527/cinematic-poster-video-editing)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+A practical, open-source playbook and agent skill for turning a still cinematic
+poster into a professional short video — structure first, layered depth,
+kinetic typography, designed sound, and measurable quality gates.
+
+> A poster zoom with text slides is not an edit. This project documents how to
+> make one persistent world move: state change every beat, sound on every
+> action, and a premium signature close.
+
+## What is inside
+
+- [`skill/SKILL.md`](skill/SKILL.md) — the complete editing skill / playbook
+- [`docs/quality-gates.md`](docs/quality-gates.md) — measurable pre-delivery gates
+- [`docs/beat-map-template.md`](docs/beat-map-template.md) — plan before rendering
+- [`docs/sfx-event-sheet.md`](docs/sfx-event-sheet.md) — sound design worksheet
+- [`examples/`](examples/) — worked beat maps (poster film, launch film, comic panels)
+- [`ROADMAP.md`](ROADMAP.md) — honest growth roadmap
+
+## Quick start
+
+1. Write the structure first: 5–6 claim lines. If a line has no visual state
+   change, rewrite it.
+2. Fill in a [beat map](docs/beat-map-template.md): time, visual, text,
+   transition, sound.
+3. Build depth planes (background / midground / foreground) and move the
+   camera through one persistent world.
+4. Design sound on an [SFX event sheet](docs/sfx-event-sheet.md); rotate the
+   palette every edit.
+5. Measure the export against the [quality gates](docs/quality-gates.md).
+   If it fails, re-render — do not deliver.
+
+## Core principles
+
+- **Hook in 1–3 seconds.** Contrast, motion, a question, or a built word.
+- **One idea per beat.** Beats of roughly 0.8–1.5 seconds.
+- **Withhold the peak.** Land the full reveal on an impact after a silence dip.
+- **Clean execution.** No unsuitable overlays; effects must serve the story.
+- **Typography with hierarchy.** Display serif for story lines, tracked sans
+  for labels, one accent colour for the keyword.
+- **Sound is half the edit.** Every visual action gets a sound; whooshes end
+  exactly on the cut; normalise near −14 LUFS.
+- **Premium close.** Artwork, title, tagline, handle — held long enough to read.
+
+## Using it as an agent skill
+
+Copy `skill/SKILL.md` into your agent's skills directory, or point your agent
+at this repository and ask it to follow the playbook and quality gates.
+
+## Contributing
+
+Contributors are very welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) and the
+`good first issue` / `help wanted` labels. Please follow the
+[Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Security
+
+See [SECURITY.md](SECURITY.md) for how to report vulnerabilities.
+
+## Licence
+
+MIT — see [LICENSE](LICENSE).
