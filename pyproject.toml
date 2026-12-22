@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cinematic-poster-checker"
+version = "0.1.0"
+description = "ffprobe quality-gate checker for cinematic poster video exports"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+keywords = ["video-editing", "ffprobe", "quality-gates", "poster-design"]
+
+[project.scripts]
+poster-check = "cinematic_poster_checker.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

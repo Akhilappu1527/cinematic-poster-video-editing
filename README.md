@@ -46,6 +46,20 @@ kinetic typography, designed sound, and measurable quality gates.
   exactly on the cut; normalise near −14 LUFS.
 - **Premium close.** Artwork, title, tagline, handle — held long enough to read.
 
+## Quality-gate checker CLI
+
+Requires `ffprobe` (ffmpeg) on PATH:
+
+```bash
+pip install .
+poster-check your-export.mp4
+```
+
+It checks resolution, frame rate, duration and audio-stream presence
+against the [quality gates](docs/quality-gates.md), exiting non-zero on
+any failure. Run tests with `python -m unittest discover -s tests`
+(with `PYTHONPATH=src`).
+
 ## Using it as an agent skill
 
 Copy `skill/SKILL.md` into your agent's skills directory, or point your agent

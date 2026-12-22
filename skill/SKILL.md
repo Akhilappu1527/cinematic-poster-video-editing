@@ -198,13 +198,13 @@
 
 - Do not deliver poster zooms with text slides as a finished edit.
 
-- Do not publish without his approval of that exact version. A declined approval means revise or stop.
+- Do not publish without the creator's approval of that exact version. A declined approval means revise or stop.
 
 ## Learn every round
 
 - Break down each new reference before use. Duration, hook frame, beat map, transitions, typography, colour, music energy, SFX moments and end card go into the reference library with one steal line.
 
-- Track gaps in the pattern analysis. Layered PSD or footage, real footage narrative, long form, caption language, music taste, client patterns, loop edits and his own best edit as a reference.
+- Track gaps in the pattern analysis. Layered PSD or footage, real footage narrative, long form, caption language, music taste, client patterns, loop edits and the creator's own best edit as a reference.
 
 ## Retention engineering, training round 2
 
