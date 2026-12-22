@@ -4,8 +4,8 @@ Plan sound with the picture. Rotate the palette every edit — never deliver
 consecutive edits with the same palette or music feel.
 
 | Time | Visual action | Sound | Layer notes |
-| --- | --- | --- | --- |
-|  |  |  |  |
+| ---- | ------------- | ----- | ----------- |
+|      |               |       |             |
 
 Guidelines:
 

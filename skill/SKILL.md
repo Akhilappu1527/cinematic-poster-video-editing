@@ -204,7 +204,6 @@
 
 - Break down each new reference before use. Duration, hook frame, beat map, transitions, typography, colour, music energy, SFX moments and end card go into the reference library with one steal line.
 
-
 - Track gaps in the pattern analysis. Layered PSD or footage, real footage narrative, long form, caption language, music taste, client patterns, loop edits and his own best edit as a reference.
 
 ## Retention engineering, training round 2
@@ -220,7 +219,6 @@
 - Place micro payoff every beat, mid payoff at 40 to 60 percent, main payoff at 65 to 80 percent, identity close in the last 15 to 25 percent.
 
 - Design one rewatch trigger maximum. Fast detail inserts, feature labels, satisfying assembly or SFX rhythm section.
-
 
 ## Transition mastery, training round 2
 
@@ -284,18 +282,13 @@
 
 ## GitHub skills research, 2026-12-22
 
-
 - Anti-slideshow rule from bang-motion: one persistent world, camera actually moves, text inside the scene, maximum two text tiers per scene, no opacity section-swapping, no Ken Burns scale-only motion. Poster zooms plus text slides is the rejected basic pattern.
 
 - Parallax rule from banana3-25d-parallax and still-to-film: true RGBA planes from real depth, 3 to 6 layers, hero pixels original, layer and contact-sheet QA before render, one main camera move per shot, border-safe framing, living in-frame motion, clean execution with no ember or shine extras.
 
 - Workflow rule from video-use and agentic editors: decisions live in a beat map, script or EDL file; probe first, proof the riskiest shot cheaply, workprint with sound early, snapshot and self-eval frames, render only on approval. Cuts in source time, sound and captions in output time after cuts lock.
 
-
 - Shot-recipe rule from video-shotcraft: do not invent camera moves from scratch. Pick named shot recipes per beat (opening, camera, transition, typography, rhythm, outro), storyboard from those cards, sync to beat, and frame-QA before delivery. Check Remotion licence terms before any commercial run; SFX credits manifest required if its sounds are ever used.
-
-
-
 
 - Launch-film rule from cinetic: point clear on mute, strongest idea in motion, visible subject-specific change in the first 2 seconds, one place to read (1 to 5 words, stable baseline), score/music chosen before picture lock, proof the hardest seconds first, muted phone-width review of the exported file, clean 1 to 1.5 second ending. Its sans-only type default is overridden by Cinzel plus Montserrat ivory and soft gold.
 
@@ -305,7 +298,6 @@
 
 ## Fast learning sprint, 2026-12-22 — hard gates after v14 rejection
 
-
 - Engine rule: PIL crop-plus-fade rendering is banned for delivered edits. Use HyperFrames (approved to run) or a GSAP-style timeline with real easing, motion blur and kinetic type. Same-engine rebuilds fail identically.
 
 - Beat law: if a beat has no state change other than camera position, it is not a beat. Three consecutive butt cuts (picture, text, sound same frame) is a slideshow tell; use J/L split edits in narration films.
@@ -313,7 +305,6 @@
 - Hard gates G1 to G10 in the sprint file are measurable and mandatory on the exported file: near-still ≤15%, anti-slideshow counts, poster ≥90% frame height at hook and peak, ≥3 parallax planes with ≥2× adjacent speed ratio, kinetic typography ≥64px captions never fade-only and never duplicating baked poster text, transition durations and blur, pacing beats 0.8 to 1.5 seconds and shots ≤6 seconds, SFX event sheet with no silent pops, muted phone-size watch, rubric mean ≥6/10 or do not deliver.
 
 - Poster-film playbook and narration-film playbook in the sprint file replace generic templates for those jobs: full-bleed persistent world, 5-plane parallax with occlusion, in-scene motion every beat, withheld reveal at 65 to 80 percent, radio cut first for narration, word-timed captions, picture matching keyword within 0.5 seconds, close biggest not smallest.
-
 
 ## Reference 15, kaloyan.editor structure pattern, 2026-12-22
 
