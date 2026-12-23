@@ -78,3 +78,16 @@ See [SECURITY.md](SECURITY.md) for how to report vulnerabilities.
 ## Licence
 
 MIT — see [LICENSE](LICENSE).
+
+## Companion projects
+
+- [poster-design-templates](https://github.com/Akhilappu1527/poster-design-templates) — cinematic poster layout templates
+- [sfx-event-sheet-templates](https://github.com/Akhilappu1527/sfx-event-sheet-templates) — sound-design worksheets
+- [cinematic-color-palettes](https://github.com/Akhilappu1527/cinematic-color-palettes) — dark-fantasy palettes with hex codes
+
+## Keywords
+
+Cinematic poster design, Photoshop poster manipulation, dark fantasy
+poster, poster video editing, kinetic typography, motion graphics,
+sound design, SFX event sheet, beat map, quality gates, ffprobe,
+ffmpeg loudness check, agent skill.
