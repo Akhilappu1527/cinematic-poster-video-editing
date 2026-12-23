@@ -6,7 +6,7 @@ Git URL. Only the account owner can do the account steps.
 
 ## One-time account setup (owner)
 
-1. Create an account at https://pypi.org/account/register/ and verify email.
+1. Create an account at <https://pypi.org/account/register/> and verify email.
 2. Enable two-factor authentication (required for publishing).
 3. Create a project-scoped API token after first upload, or use Trusted
    Publishing (recommended): PyPI → Publishing → add GitHub publisher for
