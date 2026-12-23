@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/Akhilappu1527/cinematic-poster-video-editing/actions/workflows/ci.yml/badge.svg)](https://github.com/Akhilappu1527/cinematic-poster-video-editing/actions/workflows/ci.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Akhilappu1527/cinematic-poster-video-editing/badge)](https://scorecard.dev/viewer/?uri=github.com/Akhilappu1527/cinematic-poster-video-editing)
+[![PyPI](https://img.shields.io/pypi/v/cinematic-poster-checker.svg)](https://pypi.org/project/cinematic-poster-checker/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 A practical, open-source playbook and agent skill for turning a still cinematic
@@ -48,11 +49,13 @@ kinetic typography, designed sound, and measurable quality gates.
 
 ## Quality-gate checker CLI
 
-Requires `ffprobe` (ffmpeg) on PATH:
+Install from [PyPI](https://pypi.org/project/cinematic-poster-checker/)
+(requires `ffprobe` from ffmpeg on PATH):
 
 ```bash
-pip install .
+pip install cinematic-poster-checker
 poster-check your-export.mp4
+poster-check your-export.mp4 --loudness --motion
 ```
 
 It checks resolution, frame rate, duration and audio-stream presence
