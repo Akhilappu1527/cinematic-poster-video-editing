@@ -28,8 +28,8 @@ kinetic typography, designed sound, and measurable quality gates.
    change, rewrite it.
 2. Fill in a [beat map](docs/beat-map-template.md): time, visual, text,
    transition, sound.
-3. Build depth planes (background / midground / foreground) and move the
-   camera through one persistent world.
+3. Build [depth planes](docs/depth-planes.md) (background / midground /
+   foreground) and move the camera through one persistent world.
 4. Design sound on an [SFX event sheet](docs/sfx-event-sheet.md); rotate the
    palette every edit.
 5. Measure the export against the [quality gates](docs/quality-gates.md).
