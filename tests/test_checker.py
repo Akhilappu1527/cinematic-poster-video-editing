@@ -1,6 +1,10 @@
+import io
+import json
 import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from unittest.mock import patch
 
-from cinematic_poster_checker.cli import evaluate
+from cinematic_poster_checker.cli import evaluate, main
 
 
 def sample(width=1080, height=1920, fps="30/1", duration="12.0", audio=True):
@@ -31,6 +35,95 @@ class EvaluateTests(unittest.TestCase):
     def test_long_duration_fails(self):
         checks = evaluate(sample(duration="90"))
         self.assertFalse([c for c in checks if c.name == "duration"][0].ok)
+
+
+class MainTests(unittest.TestCase):
+    def run_checker(self, *args, data=None):
+        stdout, stderr = io.StringIO(), io.StringIO()
+        if data is None:
+            data = sample()
+        with patch("cinematic_poster_checker.cli.probe", return_value=data), \
+                redirect_stdout(stdout), redirect_stderr(stderr):
+            code = main(["synthetic.mp4", *args])
+        return code, stdout.getvalue(), stderr.getvalue()
+
+    def test_json_reports_typed_metrics_and_check_results(self):
+        code, output, errors = self.run_checker("--json")
+        self.assertEqual(code, 0)
+        self.assertEqual(errors, "")
+        report = json.loads(output)
+        self.assertEqual(report["resolution"], {"width": 1080, "height": 1920})
+        self.assertEqual(report["fps"], 30.0)
+        self.assertEqual(report["duration"], 12.0)
+        self.assertIs(report["audio_present"], True)
+        self.assertIs(report["ok"], True)
+        self.assertEqual(report["checks"], [c.__dict__ for c in evaluate(sample())])
+        self.assertNotIn("loudness_lufs", report)
+        self.assertNotIn("true_peak_db", report)
+        self.assertNotIn("near_still_ratio", report)
+
+    def test_json_reports_optional_analysis_and_gate_failure(self):
+        with patch("cinematic_poster_checker.cli.loudness", return_value=(-14.2, -1.5)), \
+                patch("cinematic_poster_checker.cli.near_still_ratio", return_value=0.2):
+            code, output, errors = self.run_checker("--json", "--loudness", "--motion")
+        self.assertEqual(code, 1)
+        self.assertEqual(errors, "")
+        report = json.loads(output)
+        self.assertEqual(report["loudness_lufs"], -14.2)
+        self.assertEqual(report["true_peak_db"], -1.5)
+        self.assertEqual(report["near_still_ratio"], 0.2)
+        self.assertIs(report["ok"], False)
+        self.assertEqual(report["checks"][-1]["name"], "near-still ratio")
+        self.assertIs(report["checks"][-1]["ok"], False)
+
+    def test_json_reports_missing_streams(self):
+        code, output, errors = self.run_checker("--json", data=sample(audio=False))
+        self.assertEqual(code, 1)
+        self.assertEqual(errors, "")
+        report = json.loads(output)
+        self.assertIs(report["audio_present"], False)
+        self.assertIs(report["ok"], False)
+
+        code, output, errors = self.run_checker(
+            "--json", data={"streams": [], "format": {}})
+        self.assertEqual(code, 1)
+        self.assertEqual(errors, "")
+        report = json.loads(output)
+        self.assertIsNone(report["resolution"])
+        self.assertIsNone(report["fps"])
+        self.assertIs(report["audio_present"], False)
+        self.assertIs(report["ok"], False)
+
+    def test_non_finite_analysis_is_valid_json(self):
+        with patch("cinematic_poster_checker.cli.loudness",
+                   return_value=(float("-inf"), float("-inf"))):
+            code, output, errors = self.run_checker("--json", "--loudness")
+        self.assertEqual(code, 1)
+        self.assertEqual(errors, "")
+        report = json.loads(output)
+        self.assertIsNone(report["loudness_lufs"])
+        self.assertIsNone(report["true_peak_db"])
+
+    def test_default_text_output_is_unchanged(self):
+        code, output, errors = self.run_checker()
+        self.assertEqual(code, 0)
+        self.assertEqual(errors, "")
+        self.assertEqual(output, "\n".join([
+            "PASS  resolution: 1080x1920 (long edge >= 1080px)",
+            "PASS  frame rate: 30.00 fps (>= 24.0)",
+            "PASS  duration: 12.00s (0 < duration <= 60.0s)",
+            "PASS  audio stream: present",
+            "",
+        ]))
+
+    def test_probe_error_still_uses_stderr_and_exit_code_two(self):
+        stdout, stderr = io.StringIO(), io.StringIO()
+        with patch("cinematic_poster_checker.cli.probe", side_effect=RuntimeError("no probe")), \
+                redirect_stdout(stdout), redirect_stderr(stderr):
+            code = main(["synthetic.mp4", "--json"])
+        self.assertEqual(code, 2)
+        self.assertEqual(stdout.getvalue(), "")
+        self.assertEqual(stderr.getvalue(), "error: no probe\n")
 
 
 if __name__ == "__main__":

@@ -56,12 +56,22 @@ Install from [PyPI](https://pypi.org/project/cinematic-poster-checker/)
 pip install cinematic-poster-checker
 poster-check your-export.mp4
 poster-check your-export.mp4 --loudness --motion
+poster-check your-export.mp4 --json --loudness --motion
 ```
 
 It checks resolution, frame rate, duration and audio-stream presence
 against the [quality gates](docs/quality-gates.md), exiting non-zero on
 any failure. Run tests with `python -m unittest discover -s tests`
 (with `PYTHONPATH=src`).
+
+Use `--json` for scripts and CI: stdout is one JSON object containing
+`resolution` (width and height in pixels), `fps`, `duration` (seconds),
+`audio_present`, overall `ok`, and the individual `checks` (name, ok, detail).
+`--loudness` adds `loudness_lufs` and `true_peak_db`; `--motion` adds
+`near_still_ratio` (0 to 1). Optional metrics are omitted unless requested;
+non-finite measurements and resolution/fps for a missing video stream are
+`null`. Without `--json`, output is unchanged. Both modes exit 0 for a pass,
+1 for a failed gate, and 2 on a probe/analysis error (reported on stderr).
 
 ## Using it as an agent skill
 

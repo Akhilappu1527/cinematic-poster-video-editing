@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import subprocess
 import sys
@@ -107,6 +108,27 @@ def near_still_ratio(path: str, *, sample_fps: int = 2,
     return still / (len(frames) - 1)
 
 
+def _finite_number(value: float) -> float | None:
+    """JSON has no NaN or infinity; represent unbounded measurements as null."""
+    return value if math.isfinite(value) else None
+
+
+def _json_report(data: dict, checks: list[Check], analysis: dict) -> dict:
+    streams = data.get("streams", [])
+    video = next((s for s in streams if s.get("codec_type") == "video"), None)
+    return {
+        "resolution": ({"width": int(video.get("width", 0)),
+                        "height": int(video.get("height", 0))}
+                       if video is not None else None),
+        "fps": _finite_number(_fps(video)) if video is not None else None,
+        "duration": _finite_number(float(data.get("format", {}).get("duration", 0) or 0)),
+        "audio_present": any(s.get("codec_type") == "audio" for s in streams),
+        **analysis,
+        "ok": all(c.ok for c in checks),
+        "checks": [c.__dict__ for c in checks],
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="poster-check",
@@ -115,30 +137,36 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--min-width", type=int, default=1080)
     parser.add_argument("--min-fps", type=float, default=24.0)
     parser.add_argument("--max-duration", type=float, default=60.0)
-    parser.add_argument("--json", action="store_true", help="machine-readable output")
+    parser.add_argument("--json", action="store_true",
+                        help="output one JSON object with metrics and check results")
     parser.add_argument("--loudness", action="store_true",
                         help="also check integrated loudness / true peak (gate G8)")
     parser.add_argument("--motion", action="store_true",
                         help="also check near-still ratio <= 15%% (gate G1)")
     args = parser.parse_args(argv)
     try:
-        checks = evaluate(probe(args.file), min_width=args.min_width,
+        data = probe(args.file)
+        checks = evaluate(data, min_width=args.min_width,
                           min_fps=args.min_fps, max_duration=args.max_duration)
+        analysis: dict = {}
         if args.loudness:
             lufs, peak = loudness(args.file)
+            analysis.update(loudness_lufs=_finite_number(lufs),
+                            true_peak_db=_finite_number(peak))
             checks.append(Check("loudness", -16.0 <= lufs <= -12.0,
                                 f"{lufs:.1f} LUFS (target about -14)"))
             checks.append(Check("true peak", peak <= -1.0,
                                 f"{peak:.1f} dB (<= -1 dB)"))
         if args.motion:
             ratio = near_still_ratio(args.file)
+            analysis["near_still_ratio"] = _finite_number(ratio)
             checks.append(Check("near-still ratio", ratio <= 0.15,
                                 f"{ratio:.1%} (<= 15%)"))
     except RuntimeError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
     if args.json:
-        print(json.dumps([c.__dict__ for c in checks], indent=2))
+        print(json.dumps(_json_report(data, checks, analysis), indent=2, allow_nan=False))
     else:
         for c in checks:
             print(f"{'PASS' if c.ok else 'FAIL'}  {c.name}: {c.detail}")
