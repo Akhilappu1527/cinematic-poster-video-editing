@@ -27,6 +27,8 @@ ratio (gate G1, at most 15 percent).
 
 - Copy the [beat-map template](beat-map-template.md) and write one claim line
   per beat. If a line has no visual state change, rewrite it.
+- Set up [depth planes](depth-planes.md) with different movement speeds
+  before animating the scene.
 - Copy the [SFX event sheet](sfx-event-sheet.md) and give every visual action
   a sound before you open your editor.
 - Run the [quality gates](quality-gates.md) G1-G10 on the export. Any gate
