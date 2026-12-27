@@ -2,8 +2,14 @@
 
 ## Unreleased
 
-- Add `poster-check` ffprobe quality-gate checker CLI with tests
-  (resolution, frame rate, duration, audio-stream checks).
+## 0.1.1 - 2026-12-27
+
+- Add `poster-check --json` machine-readable metrics for scripts and CI
+  (contributed by StillnWater, #15).
+- Add depth-plane and parallax speed-ratio diagrams (StillnWater, #16).
+- Fix OpenSSF Scorecard workflow: upgrade scorecard-action to v2.5.0
+  (older versions pull from the retired gcr.io registry and fail) and
+  pin all GitHub Actions to full commit SHAs.
 
 ## 0.1.0 - 2026-12-22
 
