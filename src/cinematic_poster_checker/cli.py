@@ -139,6 +139,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--max-duration", type=float, default=60.0)
     parser.add_argument("--json", action="store_true",
                         help="output one JSON object with metrics and check results")
+    parser.add_argument("--quiet", action="store_true",
+                        help="print nothing on stdout; rely on the exit code "
+                             "(errors still go to stderr)")
     parser.add_argument("--loudness", action="store_true",
                         help="also check integrated loudness / true peak (gate G8)")
     parser.add_argument("--motion", action="store_true",
@@ -165,11 +168,13 @@ def main(argv: list[str] | None = None) -> int:
     except RuntimeError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
-    if args.json:
-        print(json.dumps(_json_report(data, checks, analysis), indent=2, allow_nan=False))
-    else:
-        for c in checks:
-            print(f"{'PASS' if c.ok else 'FAIL'}  {c.name}: {c.detail}")
+    if not args.quiet:
+        if args.json:
+            print(json.dumps(_json_report(data, checks, analysis),
+                             indent=2, allow_nan=False))
+        else:
+            for c in checks:
+                print(f"{'PASS' if c.ok else 'FAIL'}  {c.name}: {c.detail}")
     return 0 if all(c.ok for c in checks) else 1
 
 
