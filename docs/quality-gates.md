@@ -21,3 +21,5 @@ Measure these on the exported file. Any failure means re-render, not deliver.
 - Extract a contact sheet with `ffmpeg` and inspect text clipping and framing.
 - Measure loudness with the `ffmpeg loudnorm` analysis pass, then re-check.
 - Estimate near-still intervals from mean absolute frame differences.
+- For G4, use the [depth-plane diagrams and measurement example](depth-planes.md)
+  to check adjacent motion speeds and visible seams.

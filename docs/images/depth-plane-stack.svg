@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="470" viewBox="0 0 840 470" role="img" aria-labelledby="title desc">
+  <title id="title">Three transparent depth planes from a single scene</title>
+  <desc id="desc">Original geometric illustration: sky and distant hills are behind a subject on a transparent plane, with a nearer arch and ground on a transparent foreground plane. The three planes combine into a single view.</desc>
+  <defs>
+    <pattern id="alpha" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#e2e8f0"/>
+      <path d="M0 0h8v8H0zM8 8h8v8H8z" fill="#f8fafc"/>
+    </pattern>
+    <g id="background">
+      <rect width="200" height="120" fill="#bfdbe7"/>
+      <circle cx="154" cy="27" r="15" fill="#fcebb4"/>
+      <path d="M0 88L50 38 98 84 138 52 200 94V120H0Z" fill="#7896a9"/>
+      <path d="M0 103L64 81 142 99 200 76V120H0Z" fill="#a3bdc8"/>
+    </g>
+    <g id="subject">
+      <path d="M75 98V43l25-19 25 19v55z" fill="#d97706"/>
+      <rect x="91" y="69" width="18" height="29" rx="2" fill="#78350f"/>
+      <rect x="68" y="98" width="64" height="7" rx="3" fill="#b45309"/>
+    </g>
+    <g id="foreground">
+      <path d="M0 0H31V33L20 49V101L0 120ZM200 120L173 100V0H200ZM0 110Q48 100 102 111T200 107V120H0Z" fill="#285d50"/>
+    </g>
+    <clipPath id="frame"><rect width="200" height="120"/></clipPath>
+  </defs>
+  <rect width="840" height="470" rx="16" fill="#f8fafc"/>
+  <g font-family="system-ui, sans-serif" fill="#17324a">
+    <text x="28" y="35" font-size="24" font-weight="700">Separate the scene into depth planes</text>
+    <text x="28" y="60" font-size="15">Drawn separately, composited back to front</text>
+    <g transform="translate(30 96)">
+      <text y="-8" font-size="17" font-weight="700">1 · Background (far)</text>
+      <use href="#background" clip-path="url(#frame)"/>
+      <rect width="200" height="120" fill="none" stroke="#64748b"/>
+      <text y="141" font-size="14">Sky and distant hills</text>
+    </g>
+    <g transform="translate(320 96)">
+      <text y="-8" font-size="17" font-weight="700">2 · Midground</text>
+      <rect width="200" height="120" fill="url(#alpha)"/>
+      <use href="#subject" clip-path="url(#frame)"/>
+      <rect width="200" height="120" fill="none" stroke="#64748b"/>
+      <text y="141" font-size="14">Isolated subject</text>
+    </g>
+    <g transform="translate(610 96)">
+      <text y="-8" font-size="17" font-weight="700">3 · Foreground (near)</text>
+      <rect width="200" height="120" fill="url(#alpha)"/>
+      <use href="#foreground" clip-path="url(#frame)"/>
+      <rect width="200" height="120" fill="none" stroke="#64748b"/>
+      <text y="141" font-size="14">Near edges and ground</text>
+    </g>
+    <g stroke="#526b7e" stroke-width="2" fill="none">
+      <path d="M130 252V274H420V296"/>
+      <path d="M420 252V296"/>
+      <path d="M710 252V274H420"/>
+      <path d="M414 290L420 299 426 290"/>
+    </g>
+    <g transform="translate(320 321)">
+      <text y="-8" font-size="17" font-weight="700">Composited frame</text>
+      <g clip-path="url(#frame)"><use href="#background"/><use href="#subject"/><use href="#foreground"/></g>
+      <rect width="200" height="120" fill="none" stroke="#64748b"/>
+    </g>
+    <g font-size="13">
+      <rect x="38" y="337" width="32" height="16" fill="url(#alpha)" stroke="#64748b"/>
+      <text x="80" y="350">Checkerboard = transparency</text>
+      <text x="38" y="375">Fill behind hidden areas.</text>
+      <text x="38" y="395">Keep the subject intact.</text>
+      <text x="548" y="354">When planes move,</text>
+      <text x="548" y="374">foreground occludes the subject.</text>
+      <text x="548" y="394">No gaps or cut-out seams.</text>
+    </g>
+  </g>
+</svg>

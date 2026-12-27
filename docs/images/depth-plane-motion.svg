@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="440" viewBox="0 0 840 440" role="img" aria-labelledby="title desc">
+  <title id="title">Parallax motion measured at three depth planes</title>
+  <desc id="desc">A one-point-two-second lateral shot with background movement of twelve pixels, midground movement of twenty-four pixels, and foreground movement of forty-eight pixels. Each adjacent displacement doubles, giving mean speeds of ten, twenty, and forty pixels per second.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+      <path d="M0 0L6 3 0 6Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="840" height="440" rx="16" fill="#f8fafc"/>
+  <g font-family="system-ui, sans-serif">
+    <g fill="#17324a">
+      <text x="28" y="36" font-size="24" font-weight="700">One lateral camera move, three speeds</text>
+      <text x="28" y="62" font-size="15">Same duration (1.2 s), direction and easing on all three planes.</text>
+      <text x="29" y="104" font-size="14" font-weight="700">PLANE / DEPTH</text>
+      <text x="252" y="104" font-size="14" font-weight="700">HORIZONTAL DISPLACEMENT</text>
+      <text x="619" y="104" font-size="14" font-weight="700">MEAN SPEED</text>
+    </g>
+    <g stroke="#cbd5e1" stroke-width="1">
+      <path d="M28 117H811M28 184H811M28 251H811M28 318H811"/>
+      <path d="M260 117V318" stroke-dasharray="3 3"/>
+      <path d="M332 117V318M404 117V318M476 117V318M548 117V318" stroke-dasharray="3 3"/>
+    </g>
+    <g fill="#17324a" font-size="13">
+      <text x="260" y="337" text-anchor="middle">0 px</text>
+      <text x="332" y="337" text-anchor="middle">12</text>
+      <text x="404" y="337" text-anchor="middle">24</text>
+      <text x="476" y="337" text-anchor="middle">36</text>
+      <text x="548" y="337" text-anchor="middle">48</text>
+    </g>
+    <g font-size="17" font-weight="600" fill="#17324a">
+      <text x="28" y="156">Background · far</text>
+      <text x="28" y="223">Midground · subject</text>
+      <text x="28" y="290">Foreground · near</text>
+      <text x="619" y="156">10 px/s</text>
+      <text x="619" y="223">20 px/s</text>
+      <text x="619" y="290">40 px/s</text>
+    </g>
+    <g stroke="#334155" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M260 151H332"/>
+      <path d="M260 218H404"/>
+      <path d="M260 285H548"/>
+    </g>
+    <g stroke="#64748b" stroke-dasharray="3 2" fill="none" stroke-width="1.5">
+      <circle cx="260" cy="151" r="8"/><circle cx="260" cy="218" r="8"/><circle cx="260" cy="285" r="8"/>
+    </g>
+    <circle cx="332" cy="151" r="8" fill="#7896a9"/>
+    <circle cx="404" cy="218" r="8" fill="#d97706"/>
+    <circle cx="548" cy="285" r="8" fill="#285d50"/>
+    <g font-size="13" fill="#17324a">
+      <text x="349" y="156">12 px</text>
+      <text x="421" y="223">24 px</text>
+      <text x="565" y="290">48 px</text>
+    </g>
+    <rect x="28" y="361" width="784" height="54" rx="8" fill="#e2e8f0"/>
+    <g fill="#17324a">
+      <text x="44" y="382" font-size="15" font-weight="700">Adjacent ratios: 24 ÷ 12 = 2× and 48 ÷ 24 = 2×</text>
+      <text x="44" y="401" font-size="13">Dashed circle = start; filled circle = end. Arrow lengths are to scale.</text>
+    </g>
+  </g>
+</svg>
