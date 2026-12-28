@@ -74,6 +74,59 @@ non-finite measurements and resolution/fps for a missing video stream are
 `null`. Without `--json`, output is unchanged. Both modes exit 0 for a pass,
 1 for a failed gate, and 2 on a probe/analysis error (reported on stderr).
 
+### JSON output in CI
+
+Run the checker on a one-second silent test clip to see a failed audio gate.
+
+```bash
+ffmpeg -f lavfi -i 'color=c=black:s=1080x1920:r=30:d=1' -an -c:v libx264 -pix_fmt yuv420p sample.mp4
+poster-check sample.mp4 --json
+```
+
+```json
+{
+  "resolution": {
+    "width": 1080,
+    "height": 1920
+  },
+  "fps": 30.0,
+  "duration": 1.0,
+  "audio_present": false,
+  "ok": false,
+  "checks": [
+    {
+      "name": "resolution",
+      "ok": true,
+      "detail": "1080x1920 (long edge >= 1080px)"
+    },
+    {
+      "name": "frame rate",
+      "ok": true,
+      "detail": "30.00 fps (>= 24.0)"
+    },
+    {
+      "name": "duration",
+      "ok": true,
+      "detail": "1.00s (0 < duration <= 60.0s)"
+    },
+    {
+      "name": "audio stream",
+      "ok": false,
+      "detail": "missing - sound is half the edit (gate G8)"
+    }
+  ]
+}
+```
+
+After installing `poster-check` and `ffprobe` and producing `your-export.mp4`,
+add this step to your GitHub Actions job. The JSON appears in the step log,
+and the checker's nonzero exit code fails the job on a failed gate or probe error.
+
+```yaml
+- name: Check the poster video export
+  run: poster-check your-export.mp4 --json
+```
+
 ## Using it as an agent skill
 
 Copy `skill/SKILL.md` into your agent's skills directory, or point your agent
