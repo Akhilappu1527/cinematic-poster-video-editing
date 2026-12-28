@@ -37,7 +37,8 @@ ratio (gate G1, at most 15 percent).
 ## 4. Study a worked example
 
 The [examples](../examples/) folder has filled beat maps for a poster film, a
-launch film and a comic-panel edit.
+launch film and a comic-panel edit. For checking a landscape delivery, see the
+[16:9 YouTube trailer export check](../examples/youtube-trailer-export-check.md).
 
 ## Companion projects
 
