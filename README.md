@@ -18,6 +18,7 @@ kinetic typography, designed sound, and measurable quality gates.
 - [`skill/SKILL.md`](skill/SKILL.md) — the complete editing skill / playbook
 - [`docs/quality-gates.md`](docs/quality-gates.md) — measurable pre-delivery gates
 - [`docs/beat-map-template.md`](docs/beat-map-template.md) — plan before rendering
+- [`docs/transition-recipes.md`](docs/transition-recipes.md) — frame-accurate transition recipes
 - [`docs/sfx-event-sheet.md`](docs/sfx-event-sheet.md) — sound design worksheet
 - [`examples/`](examples/) — worked beat maps (poster film, launch film, comic panels)
 - [`ROADMAP.md`](ROADMAP.md) — honest growth roadmap
