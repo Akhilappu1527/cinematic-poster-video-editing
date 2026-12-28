@@ -3,6 +3,7 @@
 [![CI](https://github.com/Akhilappu1527/cinematic-poster-video-editing/actions/workflows/ci.yml/badge.svg)](https://github.com/Akhilappu1527/cinematic-poster-video-editing/actions/workflows/ci.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Akhilappu1527/cinematic-poster-video-editing/badge)](https://scorecard.dev/viewer/?uri=github.com/Akhilappu1527/cinematic-poster-video-editing)
 [![PyPI](https://img.shields.io/pypi/v/cinematic-poster-checker.svg)](https://pypi.org/project/cinematic-poster-checker/)
+[![PyPI downloads](https://img.shields.io/pypi/dm/cinematic-poster-checker.svg)](https://pypi.org/project/cinematic-poster-checker/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 A practical, open-source playbook and agent skill for turning a still cinematic
