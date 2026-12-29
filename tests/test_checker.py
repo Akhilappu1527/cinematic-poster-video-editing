@@ -144,6 +144,37 @@ class MainTests(unittest.TestCase):
         self.assertEqual(stdout.getvalue(), "")
         self.assertEqual(stderr.getvalue(), "error: no probe\n")
 
+    def test_quiet_optional_gates_pass_prints_nothing_and_exits_zero(self):
+        with patch("cinematic_poster_checker.cli.loudness",
+                   return_value=(-14.2, -1.5)), \
+                patch("cinematic_poster_checker.cli.near_still_ratio",
+                      return_value=0.1):
+            code, output, errors = self.run_checker(
+                "--quiet", "--loudness", "--motion")
+        self.assertEqual(code, 0)
+        self.assertEqual(output, "")
+        self.assertEqual(errors, "")
+
+    def test_quiet_optional_gate_failure_prints_nothing_and_exits_one(self):
+        with patch("cinematic_poster_checker.cli.loudness",
+                   return_value=(-20.0, -0.5)):
+            code, output, errors = self.run_checker("--quiet", "--loudness")
+        self.assertEqual(code, 1)
+        self.assertEqual(output, "")
+        self.assertEqual(errors, "")
+
+    def test_quiet_analysis_error_still_uses_stderr_and_exit_code_two(self):
+        stdout, stderr = io.StringIO(), io.StringIO()
+        with patch("cinematic_poster_checker.cli.probe",
+                   return_value=sample()), \
+                patch("cinematic_poster_checker.cli.loudness",
+                      side_effect=RuntimeError("no loudness result")), \
+                redirect_stdout(stdout), redirect_stderr(stderr):
+            code = main(["synthetic.mp4", "--quiet", "--loudness"])
+        self.assertEqual(code, 2)
+        self.assertEqual(stdout.getvalue(), "")
+        self.assertEqual(stderr.getvalue(), "error: no loudness result\n")
+
     def test_probe_error_still_uses_stderr_and_exit_code_two(self):
         stdout, stderr = io.StringIO(), io.StringIO()
         with patch("cinematic_poster_checker.cli.probe", side_effect=RuntimeError("no probe")), \
