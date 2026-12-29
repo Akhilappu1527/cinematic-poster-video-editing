@@ -62,6 +62,20 @@ class MainTests(unittest.TestCase):
         self.assertNotIn("true_peak_db", report)
         self.assertNotIn("near_still_ratio", report)
 
+    def test_json_reports_resolution_gate_at_custom_threshold(self):
+        for width, expected in [(1920, 0), (1919, 1)]:
+            with self.subTest(width=width):
+                code, output, errors = self.run_checker(
+                    "--json", "--min-width", "1920", data=sample(width=width, height=1080))
+                self.assertEqual(code, expected)
+                self.assertEqual(errors, "")
+                report = json.loads(output)
+                self.assertEqual(report["resolution"], {"width": width, "height": 1080})
+                self.assertIs(report["ok"], expected == 0)
+                results = {check["name"]: check["ok"] for check in report["checks"]}
+                self.assertIs(results["resolution"], expected == 0)
+                self.assertTrue(all(ok for name, ok in results.items() if name != "resolution"))
+
     def test_json_reports_optional_analysis_and_gate_failure(self):
         with patch("cinematic_poster_checker.cli.loudness", return_value=(-14.2, -1.5)), \
                 patch("cinematic_poster_checker.cli.near_still_ratio", return_value=0.2):
