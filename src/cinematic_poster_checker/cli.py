@@ -14,6 +14,11 @@ import subprocess
 import sys
 from dataclasses import dataclass
 
+if __package__:
+    from . import __version__
+else:  # Keep direct execution of cli.py working from a source checkout.
+    from __init__ import __version__
+
 
 @dataclass
 class Check:
@@ -134,6 +139,7 @@ def main(argv: list[str] | None = None) -> int:
         prog="poster-check",
         description="Check a poster video export against basic quality gates.")
     parser.add_argument("file", help="video file to probe")
+    parser.add_argument("--version", action="version", version=__version__)
     parser.add_argument("--min-width", type=int, default=1080)
     parser.add_argument("--min-fps", type=float, default=24.0)
     parser.add_argument("--max-duration", type=float, default=60.0)

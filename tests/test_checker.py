@@ -4,6 +4,7 @@ import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from unittest.mock import patch
 
+from cinematic_poster_checker import __version__
 from cinematic_poster_checker.cli import evaluate, main
 
 
@@ -46,6 +47,17 @@ class MainTests(unittest.TestCase):
                 redirect_stdout(stdout), redirect_stderr(stderr):
             code = main(["synthetic.mp4", *args])
         return code, stdout.getvalue(), stderr.getvalue()
+
+    def test_version_prints_package_version_and_exits_without_probing(self):
+        stdout, stderr = io.StringIO(), io.StringIO()
+        with patch("cinematic_poster_checker.cli.probe") as probe, \
+                redirect_stdout(stdout), redirect_stderr(stderr):
+            with self.assertRaises(SystemExit) as raised:
+                main(["--version"])
+        self.assertEqual(raised.exception.code, 0)
+        self.assertEqual(stdout.getvalue(), __version__ + "\n")
+        self.assertEqual(stderr.getvalue(), "")
+        probe.assert_not_called()
 
     def test_json_reports_typed_metrics_and_check_results(self):
         code, output, errors = self.run_checker("--json")
