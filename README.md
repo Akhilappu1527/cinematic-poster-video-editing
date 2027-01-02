@@ -77,6 +77,10 @@ non-finite measurements and resolution/fps for a missing video stream are
 `null`. Without `--json`, output is unchanged. Both modes exit 0 for a pass,
 1 for a failed gate, and 2 on a probe/analysis error (reported on stderr).
 
+For a 1080x1350 portrait deliverable, see the
+[4:5 export check](examples/linkedin-portrait-export-check.md) for exact
+dimensions or a ratio tolerance.
+
 ### JSON output in CI
 
 Run the checker on a one-second silent test clip to see a failed audio gate.
