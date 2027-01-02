@@ -22,7 +22,8 @@ kinetic typography, designed sound, and measurable quality gates.
 - [`docs/transition-recipes.md`](docs/transition-recipes.md) — frame-accurate transition recipes
 - [`docs/sfx-event-sheet.md`](docs/sfx-event-sheet.md) — sound design worksheet
 - [`examples/`](examples/) — worked beat maps (poster film, launch film, comic panels)
-  and a [16:9 YouTube trailer export check](examples/youtube-trailer-export-check.md)
+  and export checks for a [16:9 YouTube trailer](examples/youtube-trailer-export-check.md)
+  and a [vertical 9:16 reel](examples/portrait-reel-export-check.md)
 - [`ROADMAP.md`](ROADMAP.md) — honest growth roadmap
 
 ## Quick start
